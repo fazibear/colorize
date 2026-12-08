@@ -2,6 +2,8 @@
 
 module Colorize
   module InstanceMethods
+    READLINE_COLOR_SCANNER = /\001?\033\[([0-9;]+)m\002?(.+?)\001?\033\[0m\002?|((?:\033\[(?![0-9;]*m)[0-?]*[ -\/]*[@-~]|[^\001\033])+)/m.freeze
+    COLOR_SCANNER = /\033\[([0-9;]+)m(.+?)\033\[0m|((?:\033\[(?![0-9;]*m)[0-?]*[ -\/]*[@-~]|[^\033])+)/m.freeze
     #
     # Change color of string
     #
@@ -126,13 +128,14 @@ module Colorize
     end
 
     #
-    # Generate regex for color scanner
+    # Generate regex for color scanner. Non-SGR escape sequences, such as
+    # an erase-line (ESC[K), stay inside the text instead of being split away.
     #
     def scan_for_colors_regex
       if self.class.enable_readline_support
-        /\001?\033\[([0-9;]+)m\002?(.+?)\001?\033\[0m\002?|([^\001\033]+)/m
+        READLINE_COLOR_SCANNER
       else
-        /\033\[([0-9;]+)m(.+?)\033\[0m|([^\033]+)/m
+        COLOR_SCANNER
       end
     end
 

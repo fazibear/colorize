@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+  - preserve non-SGR ANSI escape sequences while colorizing
+
 ## 1.1.0 / 2023-06-22
   - make readline support optional
 
