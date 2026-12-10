@@ -16,4 +16,6 @@ task :default do
   Rake::Task[:test].execute
   ENV['TEST'] = 'test/test_colorized_string_with_readline.rb'
   Rake::Task[:test].execute
+  ENV['TEST'] = 'test/test_ansi_escape_sequences.rb'
+  Rake::Task[:test].execute
 end
